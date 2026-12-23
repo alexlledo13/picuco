@@ -1,0 +1,52 @@
+/* ---------- Carga: la ventana es el propio logo ---------- */
+.carga {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+}
+.js .carga {
+  display: block;
+}
+.carga svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.carga .tapa {
+  position: absolute;
+  inset: 0;
+  background: var(--naranja);
+  z-index: -1;
+  transition: opacity 0.5s;
+}
+.carga.abre .tapa {
+  opacity: 0;
+}
+.carga p {
+  position: absolute;
+  left: var(--mx);
+  right: var(--mx);
+  bottom: clamp(20px, 4vh, 44px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  transition: opacity 0.3s;
+}
+.carga b {
+  font: 700 clamp(72px, 15vw, 230px)/0.78 var(--display);
+  letter-spacing: -0.05em;
+  color: var(--naranja);
+  font-variant-numeric: tabular-nums;
+}
+.carga small {
+  font-size: 14px;
+  color: var(--gris);
+  text-align: right;
+}
+.carga.abre p {
+  opacity: 0;
+}

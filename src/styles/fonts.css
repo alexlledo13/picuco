@@ -1,0 +1,19 @@
+/* Tipografías autoalojadas (las mismas de picuco.com). Vite les pone hash al compilar. */
+@font-face {
+  font-family: Poppins;
+  src: url('../assets/fonts/poppins.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url('../assets/fonts/montserrat.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('../assets/fonts/inter.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}

@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+
+/** Logotipo de Picuco. Por defecto enlaza al inicio de la página. */
+interface Props {
+  href?: string | null;
+}
+const { href = '#inicio' } = Astro.props;
+---
+
+{href ? (
+  <a class="logo" href={href}>
+    <Icon name="logo" />
+    Picuco
+  </a>
+) : (
+  <span class="logo">
+    <Icon name="logo" />
+    Picuco
+  </span>
+)}

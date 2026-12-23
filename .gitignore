@@ -1,0 +1,26 @@
+# build
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# logs
+npm-debug.log*
+
+# env
+.env
+.env.*
+!.env.example
+
+# netlify
+.netlify/
+
+# os / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# original de referencia, no se sube
+index.original.html
+.github/modernize/

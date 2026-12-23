@@ -1,0 +1,76 @@
+---
+import '@/styles/sections/hero.css';
+import Img from '@/components/ui/Img.astro';
+import { SITE } from '@/config/site';
+
+/** 1 · Amanecer. La cima se ancla al titular; el parallax lo mueve scripts/features/hero.ts. */
+const SCENE = { widths: [960, 1440, 2000], sizes: 'max(108vw, 178vh)' };
+---
+
+<section class="hero" id="inicio" data-tono="foto">
+  <div class="escena">
+    <div class="sol" id="sol"></div>
+    <h1 id="h1">
+      <span class="a">Experiencias auténticas</span>
+      <span class="c">que encajan contigo</span>
+    </h1>
+    <div class="capa" data-prof="10" data-sube="-9">
+      <Img name="peak" priority {...SCENE} />
+    </div>
+    <div class="niebla"></div>
+    <div class="capa" data-prof="22" data-sube="-20">
+      <Img name="fore" priority {...SCENE} />
+    </div>
+    <div class="velo"></div>
+    <p class="entradilla" id="entradilla">
+      Cualquier experiencia, fácil de descubrir y de reservar.
+    </p>
+    <div class="frente" id="frente">
+      <div class="buscador">
+        <form
+          class="busca"
+          id="busca"
+          role="search"
+          action={SITE.searchUrl}
+          method="get"
+          target="_blank"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm5 11.5L21 21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            ></path>
+          </svg>
+          <label class="vh" for="q">
+            Busca en el catálogo
+          </label>
+          <input
+            id="q"
+            name="q"
+            type="search"
+            placeholder="¿Qué hacer o dónde ir?"
+            autocomplete="off"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="suge"
+            aria-autocomplete="list"
+          />
+          <button class="btn">Buscar</button>
+          <ul class="suge" id="suge" role="listbox" aria-label="Busca en el catálogo" hidden></ul>
+        </form>
+        <a class="ir" href="#organizamos">
+          ¿Algo a medida? Cuéntanos tu plan
+        </a>
+      </div>
+    </div>
+    <svg class="cresta" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M0 170V128C120 118 190 84 262 52c36-16 58-12 92 8 92 54 180 84 330 84 170 0 262-60 352-118 34-22 62-22 96 2 88 62 170 104 308 112v30z"
+      ></path>
+    </svg>
+  </div>
+</section>

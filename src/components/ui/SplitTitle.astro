@@ -1,0 +1,23 @@
+---
+/**
+ * Titular que aparece palabra a palabra al entrar en pantalla.
+ * El texto completo queda en aria-label; las piezas animadas, ocultas a lectores de pantalla.
+ */
+interface Props {
+  text: string;
+  as?: 'h2' | 'h3';
+  class?: string;
+}
+const { text, as: Tag = 'h2', class: className } = Astro.props as Props;
+const words = text.split(' ');
+---
+
+<Tag class={className} aria-label={text} data-t>
+  {words.map((word: string, i: number) => (
+    <Fragment>
+      <span class="pal" aria-hidden="true" style={`--i:${i}`}>
+        <span>{word}</span>
+      </span>{' '}
+    </Fragment>
+  ))}
+</Tag>

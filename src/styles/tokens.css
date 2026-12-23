@@ -1,0 +1,23 @@
+/* ---------- Tokens (colores y tipografías de picuco.com) ---------- */
+:root {
+  --naranja: #ee6201;
+  --naranja-vivo: #f97316;
+  --naranja-hondo: #bd4c00;
+  --naranja-texto: #a84300;
+  --arena: #f7d1b3;
+  --crema: #fef7f0;
+  --papel: #fdfcfb;
+  --tinta: #212121;
+  --gris: #5c5c5c;
+  --verde: #87ab3e;
+  --azul: #366b7e;
+  --noche: #17110e;
+  --display: Poppins, 'Arial Black', sans-serif;
+  --titulo: Montserrat, Arial, sans-serif;
+  --texto: Inter, -apple-system, 'Segoe UI', sans-serif;
+  --mx: clamp(20px, 4vw, 64px);
+  --sec: clamp(76px, 9vw, 148px);
+  --r: 22px;
+  --sale: cubic-bezier(0.16, 1, 0.3, 1);
+  --va: cubic-bezier(0.76, 0, 0.24, 1);
+}

@@ -1,0 +1,101 @@
+/* ---------- 2 · Descubre, concreta, reserva ---------- */
+.promesa {
+  padding: clamp(60px, 9vw, 140px) var(--mx) var(--sec);
+  position: relative;
+  z-index: 2;
+  background: var(--papel);
+}
+.promesa h2 {
+  font-size: clamp(40px, 8.2vw, 136px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.promesa h2 span {
+  display: block;
+}
+.promesa h2 span:nth-child(2) {
+  text-align: center;
+}
+.promesa h2 span:nth-child(3) {
+  text-align: right;
+}
+.promesa h2 i {
+  font-style: normal;
+  color: color-mix(in srgb, var(--naranja) calc(var(--p, 1) * 100%), #efe3d8);
+}
+.promesa > .lead {
+  margin: clamp(28px, 4vw, 56px) 0 clamp(56px, 8vw, 120px) auto;
+  max-width: 21em;
+  font: 600 clamp(19px, 1.6vw, 25px)/1.32 var(--titulo);
+  letter-spacing: -0.01em;
+}
+.tres {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(20px, 2.4vw, 40px);
+}
+.tres article:nth-child(1) {
+  grid-column: 1/6;
+}
+.tres article:nth-child(2) {
+  grid-column: 6/10;
+  margin-top: 14vw;
+}
+.tres article:nth-child(3) {
+  grid-column: 10/13;
+  margin-top: 4vw;
+}
+.tres .f {
+  overflow: hidden;
+  border-radius: var(--r);
+  clip-path: polygon(0 100%, 0 100%, 46% 0, 54% 0, 100% 100%, 100% 100%);
+  transition: clip-path 1.5s var(--va);
+}
+.tres .ya .f {
+  clip-path: polygon(0 100%, 0 0, 46% 0, 54% 0, 100% 0, 100% 100%);
+}
+.tres .f img {
+  width: 100%;
+  aspect-ratio: 4/4.4;
+  transform: scale(1.25);
+  transition: transform 2s var(--sale);
+}
+.tres article:nth-child(2) img {
+  aspect-ratio: 1;
+}
+.tres article:nth-child(3) img {
+  aspect-ratio: 3/4;
+}
+.tres .ya .f img {
+  transform: none;
+}
+.tres article {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.tres h3 {
+  font-size: clamp(22px, 1.8vw, 28px);
+  margin: 22px 0 8px;
+}
+.tres p {
+  color: var(--gris);
+  max-width: 27em;
+}
+
+@media (max-width: 900px) {
+  .tres {
+    display: block;
+  }
+  .tres article {
+    margin: 0 0 52px !important;
+  }
+  .tres article:nth-child(2) {
+    padding-left: 14vw;
+  }
+  .tres article:nth-child(3) {
+    padding-right: 22vw;
+  }
+  .tres article:last-child {
+    margin-bottom: 0 !important;
+  }
+}

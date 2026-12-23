@@ -1,0 +1,72 @@
+---
+import '@/styles/sections/zones.css';
+import SplitTitle from '@/components/ui/SplitTitle.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { CANARY_INSET, MAP_HEIGHT, MAP_REGIONS, MAP_WIDTH } from '@/data/spain-map';
+import { ZONES } from '@/data/zones';
+import { catalog } from '@/lib/links';
+
+/**
+ * 6 · Qué hacer en cada zona: lista de zonas y mapa de España con un punto en cada
+ * una. Pasar por la lista o por el mapa resalta las dos cosas (scripts/features/zones-map.ts).
+ * La lista es la navegación accesible; el mapa es un atajo visual para ratón.
+ */
+const zoneBySlug = new Map(ZONES.map((z) => [z.slug, z]));
+const dots = ZONES.flatMap((z, i) => {
+  const region = MAP_REGIONS.find((r) => r.id === z.slug);
+  if (!region) throw new Error(`[zonas] La zona "${z.slug}" no tiene región en el mapa`);
+  return [{ zone: z, center: region.center, i }];
+});
+const [ix, iy, iw, ih] = CANARY_INSET;
+---
+
+<section class="zonas" id="zonas" data-tono="claro">
+  <div class="zonas-rej">
+    <div class="zonas-txt">
+      <SplitTitle text="Qué hacer en cada zona" />
+      <p class="lead">Elige dónde vas y mira qué hay: actividades, planes y escapadas.</p>
+      <ul class="zonas-lista">
+        {ZONES.map((z) => (
+          <li>
+            <a data-zona={z.slug} {...catalog(`/what-in/${z.slug}/`)}>
+              {z.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <TextLink path="/what-in/">Todas las zonas</TextLink>
+    </div>
+
+    <div class="mapa" id="mapa" aria-hidden="true">
+      <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}>
+        <rect class="recuadro" x={ix} y={iy} width={iw} height={ih} rx="16"></rect>
+        {MAP_REGIONS.map((r) => {
+          const zone = zoneBySlug.get(r.id);
+          return zone ? (
+            <a class="region con" data-zona={r.id} tabindex="-1" {...catalog(`/what-in/${r.id}/`)}>
+              <path d={r.d} />
+            </a>
+          ) : (
+            <path class="region" d={r.d} />
+          );
+        })}
+        {dots.map(({ zone, center, i }) => (
+          <a
+            class="punto"
+            data-zona={zone.slug}
+            tabindex="-1"
+            style={`--i:${i}`}
+            {...catalog(`/what-in/${zone.slug}/`)}
+          >
+            <g transform={`translate(${center[0]} ${center[1]})`}>
+              <circle class="onda" r="7" />
+              <circle class="zona-hit" r="18" />
+              <circle class="nucleo" r="7" />
+            </g>
+          </a>
+        ))}
+      </svg>
+      <p class="etiqueta" id="etiqueta"></p>
+    </div>
+  </div>
+</section>

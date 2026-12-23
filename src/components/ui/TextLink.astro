@@ -1,0 +1,13 @@
+---
+import { catalog } from '@/lib/links';
+
+/** Enlace de texto subrayado (.ir) al catálogo de picuco.com. */
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+---
+
+<a class="ir" {...catalog(path)}>
+  <slot />
+</a>

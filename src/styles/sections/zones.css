@@ -1,0 +1,177 @@
+/* ---------- 6 · Zonas: lista y mapa ---------- */
+.zonas {
+  background: var(--papel);
+  padding: var(--sec) 0;
+  overflow: clip;
+}
+.zonas-rej {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+  padding: 0 var(--mx);
+}
+.zonas-txt .lead {
+  margin: 18px 0 clamp(24px, 3vw, 40px);
+  color: var(--gris);
+}
+
+/* Lista de zonas: dos columnas, con un punto que se enciende con la zona */
+.zonas-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-bottom: clamp(22px, 3vw, 36px);
+  border-top: 1px solid #ecdccd;
+}
+.zonas-lista li {
+  border-bottom: 1px solid #ecdccd;
+}
+.zonas-lista a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font: 600 clamp(16px, 1.2vw, 19px)/1.2 var(--titulo);
+  letter-spacing: -0.01em;
+  transition:
+    color 0.25s,
+    padding 0.5s var(--sale);
+}
+.zonas-lista a:before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--arena);
+  transition:
+    background 0.25s,
+    scale 0.5s var(--sale);
+}
+.zonas-lista a.on,
+.zonas-lista a:focus-visible {
+  color: var(--naranja-texto);
+  padding-left: 6px;
+}
+.zonas-lista a.on:before,
+.zonas-lista a:focus-visible:before {
+  background: var(--naranja);
+  scale: 1.5;
+}
+
+/* Mapa */
+/* El mapa nunca es más alto que la ventana (su proporción es casi cuadrada). */
+.mapa {
+  position: relative;
+  width: min(100%, 80vh);
+  justify-self: center;
+}
+.mapa svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.mapa .recuadro {
+  fill: none;
+  stroke: #e3cdb9;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+.mapa .region,
+.mapa .region path {
+  fill: #f3e4d6;
+  stroke: var(--papel);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.mapa .con path {
+  fill: var(--arena);
+  transition: fill 0.35s;
+}
+.mapa .con.on path {
+  fill: #f6b483;
+}
+
+/* Puntos: núcleo, área de clic invisible y una onda que late */
+.mapa .punto {
+  cursor: pointer;
+}
+.mapa .punto circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mapa .nucleo {
+  fill: var(--naranja);
+  stroke: var(--papel);
+  stroke-width: 2.5;
+  transition:
+    scale 0.5s var(--sale),
+    fill 0.25s;
+}
+.mapa .zona-hit {
+  fill: transparent;
+}
+.mapa .onda {
+  fill: var(--naranja);
+  opacity: 0;
+  animation: onda 2.8s var(--sale) infinite;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+.mapa .punto.on .nucleo {
+  scale: 1.6;
+  fill: var(--naranja-hondo);
+}
+@keyframes onda {
+  0% {
+    opacity: 0.45;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 3.4;
+  }
+}
+
+/* Etiqueta de la zona activa, colocada sobre su punto */
+.etiqueta {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  translate: -50% calc(-100% - 22px);
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--tinta);
+  color: #fff;
+  font: 600 14px/1.2 var(--texto);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.9;
+  transition:
+    opacity 0.2s,
+    scale 0.4s var(--sale);
+}
+.etiqueta.on {
+  opacity: 1;
+  scale: 1;
+}
+.etiqueta:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--tinta);
+}
+
+@media (max-width: 900px) {
+  .zonas-rej {
+    grid-template-columns: 1fr;
+  }
+  .mapa {
+    order: -1;
+  }
+}

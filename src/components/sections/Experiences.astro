@@ -1,0 +1,95 @@
+---
+import '@/styles/sections/experiences.css';
+import Img from '@/components/ui/Img.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { ROUTES } from '@/config/site';
+import { ACTIVE_FAMILY_SLUG, ACTIVITIES, INITIAL_ACTIVITY } from '@/data/experiences';
+import { catalog } from '@/lib/links';
+
+/**
+ * 4 · Explora por experiencia: cifra hecha de puntos y tres filas en movimiento.
+ * Cada fila lleva las 12 actividades en un orden barajado distinto (dos veces, para el
+ * bucle infinito). Las filas no comparten ninguna pareja de fichas vecinas, así que
+ * nunca se ve la misma secuencia en dos filas. Solo las 4 primeras de cada fila
+ * entran en el orden de tabulación.
+ */
+const ROWS = 3;
+const FOCUSABLE = 4;
+
+/** Generador pseudoaleatorio con semilla: mismo orden en cada build, sin saltos al hidratar. */
+const mulberry32 = (seed: number) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+/** Baraja índices hasta que ninguna pareja vecina (contando la vuelta del bucle) se repita entre filas. */
+const shuffleRows = (n: number, count: number): number[][] => {
+  const rand = mulberry32(7);
+  const used = new Set<string>();
+  const pairKey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const result: number[][] = [];
+  for (let r = 0; r < count; r++) {
+    for (let attempt = 0; attempt < 5000; attempt++) {
+      const order = Array.from({ length: n }, (_, k) => k);
+      for (let k = n - 1; k > 0; k--) {
+        const q = Math.floor(rand() * (k + 1));
+        [order[k], order[q]] = [order[q]!, order[k]!];
+      }
+      const pairs = order.map((v, k) => pairKey(v, order[(k + 1) % n]!));
+      const clash =
+        pairs.some((key) => used.has(key)) || result.some((prev) => prev[0] === order[0]);
+      if (clash && attempt < 4999) continue;
+      pairs.forEach((key) => used.add(key));
+      result.push(order);
+      break;
+    }
+  }
+  return result;
+};
+
+const rows = shuffleRows(ACTIVITIES.length, ROWS).map((order) =>
+  [...order, ...order].map((index, k) => ({
+    index,
+    activity: ACTIVITIES[index]!,
+    focusable: k < FOCUSABLE,
+  })),
+);
+const initial = ACTIVITIES[INITIAL_ACTIVITY]!;
+---
+
+<section class="exp" id="experiencias" data-tono="exp">
+  <div class="info">
+    <h2>Explora por experiencia</h2>
+    <div class="cifra" aria-hidden="true">
+      <canvas id="puntos"></canvas>
+    </div>
+    <p class="cual" id="cual">
+      <span class="vh">{initial.count}</span>
+      <small>experiencias</small>
+      {initial.name}
+    </p>
+    <TextLink path="/activities/">Todas las experiencias</TextLink>
+  </div>
+  <div class="filas" id="filas">
+    {rows.map((row) => (
+      <div class="fila">
+        {row.map(({ index, activity, focusable }) => (
+          <a
+            data-i={index}
+            draggable="false"
+            class:list={{ on: index === INITIAL_ACTIVITY }}
+            {...catalog(`${ROUTES.activityTypes}${ACTIVE_FAMILY_SLUG}/${activity.slug}`)}
+            {...(focusable
+              ? { 'aria-label': `${activity.name}, ${activity.count} experiencias` }
+              : { tabindex: -1, 'aria-hidden': 'true' })}
+          >
+            <Img name={activity.image} draggable="false" />
+            <span>{activity.name}</span>
+          </a>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

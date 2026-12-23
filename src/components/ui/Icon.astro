@@ -1,0 +1,12 @@
+---
+/** Icono del sprite (ver SvgSprite.astro). Siempre decorativo. */
+interface Props {
+  name: 'logo' | 'flecha' | 'abajo';
+  viewBox?: boolean;
+}
+const { name, viewBox = false } = Astro.props;
+---
+
+<svg viewBox={viewBox ? '0 0 24 24' : undefined} aria-hidden="true">
+  <use href={`#${name}`}></use>
+</svg>

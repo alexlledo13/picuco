@@ -1,0 +1,5 @@
+/* Punto de entrada de estilos globales. Cada sección importa su propia hoja. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './sections/scene.css';

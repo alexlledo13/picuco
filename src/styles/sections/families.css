@@ -1,0 +1,229 @@
+/* ---------- Tipos de experiencia: índice con pestañas, foto y lista ---------- */
+.familias {
+  background: var(--tinta);
+  color: #fff;
+  padding: var(--sec) var(--mx) clamp(70px, 9vw, 130px);
+}
+.fam-cab {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+.fam-cab .lead {
+  color: #d9cfc8;
+}
+
+/* Pestañas: texto grande, la activa en blanco con una marca que se desliza bajo ella */
+.fam-tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(20px, 2.6vw, 44px);
+  border-bottom: 1px solid #443a34;
+}
+.fam-tab {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 0 clamp(14px, 1.6vw, 22px);
+  font: 700 clamp(20px, 1.85vw, 30px)/1.05 var(--display);
+  letter-spacing: -0.035em;
+  color: #8f847c;
+  transition: color 0.3s;
+}
+.fam-tab sup {
+  font: 600 13px/1 var(--texto);
+  letter-spacing: 0;
+  color: var(--naranja-vivo);
+  margin-top: 0.2em;
+}
+.fam-tab:hover,
+.fam-tab.on {
+  color: #fff;
+}
+.fam-marca {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: var(--w, 0);
+  translate: var(--x, 0) 0;
+  background: var(--naranja-vivo);
+  border-radius: 3px;
+  transition:
+    translate 0.6s var(--sale),
+    width 0.6s var(--sale);
+}
+
+/* Foto y lista */
+.fam-rej {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(28px, 3.4vw, 48px);
+}
+.fam-foto {
+  position: sticky;
+  top: 90px;
+  margin: 0;
+  aspect-ratio: 4 / 4.6;
+  max-height: 72vh;
+  width: 100%;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #352e2a;
+}
+/* Cada foto sube desde abajo y tapa la anterior, como un telón que se levanta. */
+.fam-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(100% 0 0 0);
+  scale: 1.12;
+  transition:
+    clip-path 0.85s var(--va),
+    scale 1.3s var(--sale);
+}
+.fam-foto img.on {
+  clip-path: inset(0 0 0 0);
+  scale: 1;
+}
+.fam-foto:after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  z-index: 99998;
+  background: linear-gradient(transparent, rgba(20, 12, 8, 0.78));
+}
+.fam-pie {
+  position: absolute;
+  left: clamp(18px, 2vw, 28px);
+  right: 18px;
+  bottom: clamp(16px, 2vw, 26px);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fam-pie b {
+  font: 700 clamp(22px, 2vw, 32px)/1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+.fam-pie span {
+  font-size: 15px;
+  color: var(--arena);
+}
+
+.fam-panel ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(20px, 2.6vw, 44px);
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.fam-panel li {
+  border-bottom: 1px solid #3d3531;
+  animation: fam-entra 0.7s var(--sale) both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+@keyframes fam-entra {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+.fam-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 0;
+  font: 600 clamp(16px, 1.25vw, 19px)/1.25 var(--titulo);
+  transition: color 0.25s;
+}
+.fam-panel a span {
+  transition: translate 0.5s var(--sale);
+}
+.fam-panel a svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--naranja-vivo);
+  opacity: 0;
+  translate: -10px 0;
+  transition:
+    opacity 0.25s,
+    translate 0.5s var(--sale);
+}
+.fam-panel a:hover,
+.fam-panel a:focus-visible,
+.fam-panel a.on {
+  color: var(--naranja-vivo);
+}
+.fam-panel a:hover span,
+.fam-panel a.on span {
+  translate: 6px 0;
+}
+.fam-panel a:hover svg,
+.fam-panel a:focus-visible svg,
+.fam-panel a.on svg {
+  opacity: 1;
+  translate: 0 0;
+}
+/* "Todo en X": subrayado solo bajo el texto; al pasar el ratón el subrayado
+   se recoge y aparece la flecha */
+.fam-panel .ir {
+  display: inline-flex;
+  justify-content: flex-start;
+  width: fit-content;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  margin-top: 14px;
+  color: var(--arena);
+  background-size: calc(100% - 28px) 1.5px;
+}
+.fam-panel .ir:hover,
+.fam-panel .ir:focus-visible {
+  background-size: 0 1.5px;
+}
+
+@media (max-width: 900px) {
+  .fam-cab,
+  .fam-rej {
+    grid-template-columns: 1fr;
+  }
+  /* En móvil las pestañas se desplazan en horizontal */
+  .fam-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(var(--mx) * -1);
+    padding: 0 var(--mx);
+  }
+  .fam-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .fam-tab {
+    flex: none;
+    font-size: 22px;
+  }
+  .fam-foto {
+    position: relative;
+    top: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .fam-panel ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fam-panel li {
+    animation: none;
+  }
+}

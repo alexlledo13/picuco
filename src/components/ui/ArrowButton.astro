@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { catalog } from '@/lib/links';
+
+/** Botón-enlace al catálogo con flecha. */
+interface Props {
+  path: string;
+  variant?: 'solid' | 'light';
+  class?: string;
+}
+const { path, variant = 'solid', class: className } = Astro.props;
+---
+
+<a class:list={['btn', { claro: variant === 'light' }, className]} {...catalog(path)}>
+  <slot />
+  <Icon name="flecha" />
+</a>

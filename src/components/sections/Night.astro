@@ -1,0 +1,54 @@
+---
+import '@/styles/sections/night.css';
+import Footer from '@/components/layout/Footer.astro';
+import ArrowButton from '@/components/ui/ArrowButton.astro';
+import Img from '@/components/ui/Img.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+
+/**
+ * 10 · Noche: la página termina en la misma cima, de noche, con una linterna
+ * que sigue al puntero (scripts/features/night.ts). Incluye Pro y el pie.
+ */
+const SCENE = { widths: [960, 1440, 2000], sizes: 'max(108vw, 178vh)' };
+---
+
+<section class="noche" id="organizamos" data-tono="foto">
+  <div class="escena" id="esc-noche">
+    <Img name="h_nocturno" class="cielo" sizes="100vw" widths={[960, 1600]} />
+    <svg class="valle" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M0 0V128C120 118 190 84 262 52c36-16 58-12 92 8 92 54 180 84 330 84 170 0 262-60 352-118 34-22 62-22 96 2 88 62 170 104 308 112V0z"
+      ></path>
+    </svg>
+    <h2 id="h2n">
+      <span>¿No lo ves en</span>
+      <span>el catálogo?</span>
+    </h2>
+    <div class="capa osc" data-prof="8">
+      <Img name="peak" {...SCENE} />
+    </div>
+    <div class="capa luz" id="luz" data-prof="8">
+      <Img name="peak" {...SCENE} />
+    </div>
+    <div class="velo"></div>
+    <div class="frente">
+      <p class="lead">
+        Cuéntanos qué tienes en la cabeza, para cuándo y cuántos sois. Te proponemos opciones y lo
+        organizamos por ti.
+      </p>
+      <ArrowButton path="/#organizamos" variant="light" class="iman">
+        Cuéntanos tu plan
+      </ArrowButton>
+    </div>
+  </div>
+  <div class="pro">
+    <h2>Picuco para Profesionales</h2>
+    <p>
+      ¿Ofreces experiencias de naturaleza o cultura? Únete a nuestra red para obtener más reservas y
+      herramientas que simplifican tu gestión diaria.
+    </p>
+    <TextLink path="/profesionales/">Saber más</TextLink>
+  </div>
+  <Footer />
+</section>

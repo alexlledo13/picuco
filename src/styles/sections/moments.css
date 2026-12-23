@@ -1,0 +1,127 @@
+/* ---------- 5 · Para cada momento ---------- */
+.momentos {
+  background: var(--papel);
+  padding: var(--sec) 0 0;
+}
+.momentos .cabz {
+  padding: 0 var(--mx) clamp(34px, 4.5vw, 70px);
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  align-items: end;
+}
+.abanico {
+  display: flex;
+  height: min(68vh, 640px);
+  gap: 6px;
+  padding: 0 6px;
+}
+.mom {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  border-radius: var(--r);
+  transition: flex-grow 0.9s var(--sale);
+  background: var(--tinta);
+}
+.mom.on {
+  flex-grow: 2.6;
+}
+.mom img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: max(100%, 64vw);
+  max-width: none;
+  transform: translateX(-50%);
+  transition: transform 1.2s var(--sale);
+}
+.mom:after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgba(20, 12, 8, 0.82));
+}
+.mom div {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  z-index: 1;
+  white-space: nowrap;
+}
+.mom h3 {
+  font: 700 clamp(21px, 1.7vw, 28px)/1 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: nowrap;
+  transform-origin: 0 100%;
+  transform: rotate(-90deg) translate(0, 100%);
+  transition: transform 0.9s var(--sale);
+}
+.mom.on h3 {
+  transform: scale(1.7) translateY(-0.72em);
+}
+.mom p {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  /* Una sola línea: el título se coloca justo encima contando con ello */
+  text-wrap: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.mom.on p {
+  opacity: 1;
+  transition: opacity 0.6s 0.35s;
+}
+.momentos .fin {
+  padding: 26px var(--mx) 0;
+}
+
+@media (max-width: 900px) {
+  .momentos .cabz {
+    grid-template-columns: 1fr;
+  }
+  .abanico {
+    flex-direction: column;
+    height: auto;
+    gap: 6px;
+  }
+  .mom {
+    flex: none;
+    height: 112px;
+    transition: height 0.8s var(--sale);
+  }
+  .mom.on {
+    height: 52vh;
+    flex-grow: 0;
+  }
+  .mom img {
+    width: 100%;
+  }
+  .mom div {
+    left: 20px;
+    bottom: 20px;
+    right: 20px;
+    white-space: normal;
+  }
+  /* En móvil la descripción puede ocupar dos líneas: va en el flujo, bajo el título */
+  .mom p {
+    position: static;
+    text-wrap: wrap;
+    max-height: 0;
+    overflow: hidden;
+  }
+  .mom.on p {
+    max-height: 4em;
+    margin-top: 6px;
+  }
+  .mom h3 {
+    transform: none;
+  }
+  .mom.on h3 {
+    transform: scale(1.25);
+  }
+}

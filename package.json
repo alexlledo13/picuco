@@ -1,0 +1,39 @@
+{
+  "name": "picuco-rediseno",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Picuco · Concepto de rediseño no oficial (Astro + TypeScript)",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "npm run format:check && npm run lint && npm run check"
+  },
+  "dependencies": {
+    "astro": "^6.4.8",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.3"
+  }
+}

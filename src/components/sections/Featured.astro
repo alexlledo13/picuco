@@ -1,0 +1,28 @@
+---
+import '@/styles/sections/featured.css';
+import Img from '@/components/ui/Img.astro';
+import { FEATURED } from '@/data/experiences';
+import { catalog } from '@/lib/links';
+
+/** Tira horizontal arrastrable con inercia (scripts/features/drag-strip.ts). */
+---
+
+<section class="destacadas" data-tono="foto">
+  <h2 class="t">Experiencias destacadas</h2>
+  <div class="tira" id="tira" tabindex="0" role="region" aria-label="Experiencias destacadas">
+    {FEATURED.map((e) => (
+      <a class="pl" draggable="false" {...catalog(`/activities/${e.slug}`)}>
+        <Img name={e.image} draggable="false" />
+        <div class="x">
+          <h3>{e.title}</h3>
+          <p class="o">{e.kind}</p>
+          <p class="o">{e.place}</p>
+          <p class="pr">
+            <span>Desde</span>
+            <b>{e.price}</b>
+          </p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

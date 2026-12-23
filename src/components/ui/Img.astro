@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import { getImage } from '@/lib/images';
+
+/**
+ * Foto de src/assets/img referenciada por su nombre.
+ * Optimizada por astro:assets (hash, dimensiones y srcset opcional).
+ */
+interface Props extends Omit<
+  HTMLAttributes<'img'>,
+  'src' | 'alt' | 'width' | 'height' | 'loading'
+> {
+  name: string;
+  /** Texto alternativo. Vacío = decorativa. */
+  alt?: string;
+  /** Anchos para srcset (requiere `sizes`). */
+  widths?: number[];
+  sizes?: string;
+  /** Imagen crítica (above the fold): carga inmediata y prioridad alta. */
+  priority?: boolean;
+  /** Calidad de compresión (1-100). Por defecto, la de Astro. */
+  quality?: number;
+}
+
+const { name, alt = '', widths, sizes, priority = false, quality, ...rest } = Astro.props;
+const src = getImage(name);
+const responsive = widths && sizes ? { widths, sizes } : {};
+---
+
+<Image
+  src={src}
+  alt={alt}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  {...responsive}
+  {...(quality ? { quality } : {})}
+  {...rest}
+/>

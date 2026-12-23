@@ -1,0 +1,54 @@
+---
+import '@/styles/sections/promise.css';
+import Img from '@/components/ui/Img.astro';
+
+/** 2 · Descubre, concreta, reserva. Las letras del lema se colorean con el scroll. */
+const LEMA = ['Descubre,', 'concreta,', 'reserva'];
+
+const PILLARS = [
+  {
+    image: 's_autenticas',
+    alt: 'Aceitunas recién recogidas listas para la molienda',
+    title: 'Auténticas',
+    text: 'Experiencias reales, elegidas con criterio y explicadas con claridad. Lo que ves es lo que hay.',
+  },
+  {
+    image: 's_para-ti',
+    alt: 'Dos personas caminando por un camino entre viñedos',
+    title: 'Para ti',
+    text: 'Tu fecha, tu grupo, tu nivel. Solo lo que va contigo, y adaptado si hace falta.',
+  },
+  {
+    image: 's_sin-lios',
+    alt: 'Personas bañándose en una cala de aguas turquesas',
+    title: 'Sin líos',
+    text: 'Eliges, reservas y listo. Y si algo cambia, hay alguien al otro lado.',
+  },
+];
+---
+
+<section class="promesa" data-tono="claro">
+  <h2 id="lema" aria-label="Descubre, concreta, reserva">
+    {LEMA.map((word) => (
+      <span aria-hidden="true">
+        {[...word].map((l) => (
+          <i>{l}</i>
+        ))}
+      </span>
+    ))}
+  </h2>
+  <p class="lead" data-r>
+    De buscarlo a tenerlo organizado, en el mismo sitio.
+  </p>
+  <div class="tres">
+    {PILLARS.map((p) => (
+      <article data-r>
+        <div class="f">
+          <Img name={p.image} alt={p.alt} />
+        </div>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+      </article>
+    ))}
+  </div>
+</section>

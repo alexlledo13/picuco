@@ -1,0 +1,47 @@
+---
+import '@/styles/sections/destinations.css';
+import Img from '@/components/ui/Img.astro';
+import SplitTitle from '@/components/ui/SplitTitle.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { DESTINATIONS, DESTINATION_TYPES } from '@/data/destinations';
+import { catalog } from '@/lib/links';
+
+/** 3 · Destinos: perfil de la ruta. Scroll horizontal y trazo en scripts/features/destinations.ts. */
+---
+
+<section class="destinos" id="destinos" data-tono="claro">
+  <div class="fijo">
+    <div class="pista" id="pista">
+      <svg aria-hidden="true">
+        <path class="g"></path>
+        <path class="v"></path>
+      </svg>
+      <div class="in">
+        <SplitTitle text="Explora por destino" />
+        <p>
+          <TextLink path="/regions/">Todos los destinos</TextLink>
+        </p>
+        <TextLink path="/attractions/">Rincones</TextLink>
+      </div>
+      {DESTINATIONS.map((d) => (
+        <a class="dest" style={`--y:${d.elevation}`} {...catalog(`/regions/${d.slug}/`)}>
+          <div class="f">
+            <Img name={d.image} />
+          </div>
+          <h3>{d.name}</h3>
+          <p>{d.kinds}</p>
+        </a>
+      ))}
+      <div class="tipos">
+        <h3>Por tipo de destino</h3>
+        <ul id="tipos">
+          {DESTINATION_TYPES.map((t) => (
+            <li>
+              <a {...catalog(`/region-types/${t.slug}`)}>{t.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

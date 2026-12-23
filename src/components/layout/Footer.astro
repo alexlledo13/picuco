@@ -1,0 +1,57 @@
+---
+import '@/styles/sections/footer.css';
+import Logo from '@/components/ui/Logo.astro';
+import { SITE } from '@/config/site';
+import { FOOTER_LINKS, SOCIAL } from '@/data/navigation';
+import { catalog, external } from '@/lib/links';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="g">
+    <div>
+      <Logo />
+      <p>Conectando personas con experiencias auténticas.</p>
+      <p>
+        Contáctanos en{' '}
+        <a href={`mailto:${SITE.email}`} class="mail">
+          {SITE.email}
+        </a>
+      </p>
+    </div>
+    {FOOTER_LINKS.map((col) => (
+      <div>
+        <h3>{col.title}</h3>
+        <ul>
+          {col.links.map((l) => (
+            <li>
+              <a {...catalog(l.path)}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <div>
+      <h3>Síguenos</h3>
+      <ul>
+        {SOCIAL.map((s) => (
+          <li>
+            <a {...external(s.href)}>{s.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="leg">
+    <span>
+      © {year} Picuco · {SITE.legalId}
+    </span>
+    <a {...catalog('/legal/terms')}>Términos</a>
+    <a {...catalog('/legal/privacy')}>Privacidad</a>
+  </div>
+  <p class="aviso">
+    Concepto de rediseño no oficial, sin relación con Picuco. Textos, fotos y logo pertenecen a
+    Picuco y proceden de su web pública.
+  </p>
+</footer>

@@ -1,0 +1,157 @@
+/* ---------- 4 · Experiencias: cifras de puntos y carrusel curvo ---------- */
+.exp {
+  background: var(--naranja-vivo);
+  padding: clamp(84px, 11vh, 124px) 0 clamp(44px, 7vh, 80px);
+  overflow: hidden;
+}
+/* Arriba: título, actividad y enlace a la izquierda; la cifra de puntos a la derecha. */
+.exp .info {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(24px, 4vw, 72px);
+  padding: 0 var(--mx);
+  position: relative;
+  z-index: 2;
+}
+.exp h2 {
+  font-size: clamp(30px, 3.2vw, 50px);
+  grid-area: 1 / 1;
+}
+.cifra {
+  grid-area: 1 / 2 / 4 / 3;
+  height: clamp(190px, 30vh, 320px);
+  position: relative;
+}
+.cifra canvas {
+  position: absolute;
+  inset: -50px;
+  width: calc(100% + 100px);
+  height: calc(100% + 100px);
+  pointer-events: none;
+}
+.exp .cual {
+  grid-area: 2 / 1;
+  align-self: end;
+  margin-bottom: 14px;
+  font: 700 clamp(22px, 2.1vw, 34px)/1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+.exp .cual small {
+  display: block;
+  font: 500 16px/1.5 var(--texto);
+  letter-spacing: 0;
+}
+.exp .info .ir {
+  grid-area: 3 / 1;
+  justify-self: start;
+}
+.filas {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, clamp(128px, 17.5vh, 184px));
+  gap: 12px;
+  margin-top: clamp(32px, 5vh, 56px);
+  padding: 6px 0;
+  transform: rotate(0);
+  overflow: hidden;
+}
+/* Las filas se funden con el fondo en ambos bordes. */
+.filas:before,
+.filas:after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: clamp(16px, 5vw, 80px);
+  background: linear-gradient(90deg, var(--naranja-vivo), transparent);
+  z-index: 3;
+  pointer-events: none;
+}
+.filas:after {
+  inset: 0 0 0 auto;
+  background: linear-gradient(270deg, var(--naranja-vivo), transparent);
+}
+.fila {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.fila a {
+  flex: none;
+  height: 100%;
+  aspect-ratio: 1.42;
+  margin-right: 12px;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--naranja-hondo);
+  color: #fff;
+}
+.fila img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.9s var(--sale);
+}
+.fila a:after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(30, 12, 2, 0.78));
+}
+.fila span {
+  position: absolute;
+  left: 18px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 1;
+  font: 700 clamp(15px, 1.1vw, 18px)/1.15 var(--titulo);
+}
+.fila a.on {
+  box-shadow: inset 0 0 0 5px var(--tinta);
+}
+.fila a.on:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 5px solid var(--tinta);
+  border-radius: inherit;
+  z-index: 2;
+}
+.fila a.on img {
+  transform: scale(1.07);
+}
+
+@media (max-width: 900px) {
+  .exp {
+    padding: 84px 0 18px;
+  }
+  .exp .info {
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--mx) 14px;
+  }
+  .cifra {
+    height: min(30vh, 240px);
+    margin: 10px 0;
+  }
+  .exp .cual {
+    align-self: auto;
+    margin-bottom: 10px;
+  }
+  .exp .info .ir {
+    align-self: flex-start;
+  }
+  .filas {
+    grid-template-rows: repeat(3, clamp(116px, 17svh, 150px));
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .fila a {
+    margin-right: 9px;
+  }
+  .fila span {
+    left: 13px;
+    bottom: 11px;
+    font-size: 15px;
+  }
+}

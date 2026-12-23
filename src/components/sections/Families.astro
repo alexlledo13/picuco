@@ -1,0 +1,105 @@
+---
+import '@/styles/sections/families.css';
+import Icon from '@/components/ui/Icon.astro';
+import Img from '@/components/ui/Img.astro';
+import SplitTitle from '@/components/ui/SplitTitle.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { ROUTES } from '@/config/site';
+import { FAMILIES } from '@/data/experiences';
+import { catalog } from '@/lib/links';
+
+/**
+ * Tipos de experiencia como un índice: pestañas por familia, una foto grande y la
+ * lista de actividades. Pasar por una actividad con foto la sube sobre la anterior
+ * (scripts/features/families.ts). Sin JS, la primera familia queda visible.
+ */
+const families = FAMILIES.map((f, i) => ({ ...f, id: `fam-${f.slug}`, i }));
+const first = families[0]!;
+
+// Cada foto una sola vez: portadas de familia y fotos de actividad.
+const photos = [
+  ...new Set(
+    families.flatMap((f) => [f.image, ...f.items.flatMap((x) => (x.image ? [x.image] : []))]),
+  ),
+];
+const typesLabel = (n: number) => `${n} tipos de experiencia`;
+---
+
+<section class="familias" id="tipos-experiencia" data-tono="foto">
+  <div class="fam-cab">
+    <SplitTitle text="Del turismo activo a la mesa" />
+    <p class="lead" data-r>
+      Elige el tipo y mira qué hay.
+    </p>
+  </div>
+
+  <div class="fam-tabs" role="tablist" aria-label="Tipos de experiencia">
+    {families.map((f) => (
+      <button
+        class:list={['fam-tab', { on: f.i === 0 }]}
+        role="tab"
+        id={`${f.id}-tab`}
+        aria-controls={f.id}
+        aria-selected={f.i === 0 ? 'true' : 'false'}
+        tabindex={f.i === 0 ? 0 : -1}
+        data-foto={f.image}
+        data-titulo={f.name}
+        data-sub={typesLabel(f.items.length)}
+      >
+        {f.name}
+        <sup>{f.items.length}</sup>
+      </button>
+    ))}
+    <span class="fam-marca" aria-hidden="true"></span>
+  </div>
+
+  <div class="fam-rej">
+    <figure class="fam-foto" aria-hidden="true">
+      {photos.map((name) => (
+        <Img
+          name={name}
+          data-foto={name}
+          class:list={{ on: name === first.image }}
+          sizes="(max-width: 900px) 100vw, 42vw"
+          widths={[640, 900]}
+        />
+      ))}
+      <figcaption class="fam-pie">
+        <b id="fam-pie-t">{first.name}</b>
+        <span id="fam-pie-s">{typesLabel(first.items.length)}</span>
+      </figcaption>
+    </figure>
+
+    <div class="fam-paneles">
+      {families.map((f) => (
+        <div
+          class="fam-panel"
+          role="tabpanel"
+          id={f.id}
+          aria-labelledby={`${f.id}-tab`}
+          hidden={f.i !== 0}
+        >
+          <ul>
+            {f.items.map((item, k) => (
+              <li style={`--i:${k}`}>
+                <a
+                  data-foto={item.image}
+                  data-titulo={item.image ? item.name : undefined}
+                  data-sub={item.count ? `${item.count} experiencias` : undefined}
+                  {...catalog(`${ROUTES.activityTypes}${f.slug}/${item.slug}`)}
+                >
+                  <span>{item.name}</span>
+                  <Icon name="flecha" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <TextLink path={`${ROUTES.activityTypes}${f.slug}/`}>
+            <span>Todo en {f.name}</span>
+            <Icon name="flecha" />
+          </TextLink>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

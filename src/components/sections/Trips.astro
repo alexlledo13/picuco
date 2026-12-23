@@ -1,0 +1,55 @@
+---
+import '@/styles/sections/trips.css';
+import ArrowButton from '@/components/ui/ArrowButton.astro';
+import Img from '@/components/ui/Img.astro';
+import SplitTitle from '@/components/ui/SplitTitle.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { TRIP_CATEGORIES, TRIPS } from '@/data/trips';
+
+/** 7 · Viajes: tarjetas apiladas que se encogen al pasar (scripts/features/trips.ts). */
+---
+
+<section class="viajes" id="viajes" data-tono="claro">
+  <div class="cabz">
+    <SplitTitle text="Viajes con todo resuelto" />
+    <p class="lead" data-r>
+      Varios días con el alojamiento, los guías y la logística ya encajados.
+    </p>
+  </div>
+  <div id="lista-viajes">
+    {TRIPS.map((t, i) => (
+      <article class="via" style={`--i:${i};--c:${t.background};--t:${t.foreground}`}>
+        <div class="f">
+          <Img name={t.image} sizes="(max-width: 900px) 100vw, 50vw" widths={[640, 900]} />
+        </div>
+        <div class="x">
+          <p class="k">{t.kicker}</p>
+          <h3>{t.title}</h3>
+          <ul>
+            {t.options.map((o) => (
+              <li>
+                <span>{o.label}</span>
+                <span>{o.nights}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="y">
+            <p>
+              {t.nights && <small>{t.nights}</small>}
+              <small>Desde</small>
+              <b>{t.price}</b> por persona
+            </p>
+            <ArrowButton path={`/trips/${t.path}`} variant="light">
+              Ver viaje
+            </ArrowButton>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="mas">
+    {TRIP_CATEGORIES.map((c) => (
+      <TextLink path={c.path}>{c.label}</TextLink>
+    ))}
+  </p>
+</section>

@@ -1,0 +1,33 @@
+---
+import '@/styles/sections/menu.css';
+import Img from '@/components/ui/Img.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { MENU, SOCIAL } from '@/data/navigation';
+import { external } from '@/lib/links';
+---
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" inert>
+  <div class="barra">
+    <Logo />
+    <button class="cierra" id="cierra">
+      Cerrar
+    </button>
+  </div>
+  <ol id="menu-l">
+    {MENU.map((item, i) => (
+      <li style={`--i:${i}`}>
+        <a href={item.href}>{item.label}</a>
+      </li>
+    ))}
+  </ol>
+  <aside aria-hidden="true" id="menu-f">
+    {MENU.map((item, i) => (
+      <Img name={item.image} quality={92} class:list={{ on: i === 0 }} />
+    ))}
+  </aside>
+  <div class="pie-menu">
+    {SOCIAL.map((s) => (
+      <a {...external(s.href)}>{s.label}</a>
+    ))}
+  </div>
+</div>

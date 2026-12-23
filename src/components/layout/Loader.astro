@@ -1,0 +1,29 @@
+---
+import '@/styles/sections/loader.css';
+
+/**
+ * Pantalla de carga: la ventana es el propio logo. Solo se muestra con JS
+ * (ver .js .carga); el zoom y el porcentaje los mueve scripts/features/loader.ts.
+ */
+---
+
+<div class="carga" id="carga" aria-hidden="true">
+  <div class="tapa"></div>
+  <svg>
+    <defs>
+      <mask id="hueco" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+        <rect width="100%" height="100%" fill="#fff"></rect>
+        <g class="zoom" color="#000"></g>
+      </mask>
+      <clipPath id="nivel">
+        <rect x="0" y="0" width="1024" height="1024"></rect>
+      </clipPath>
+    </defs>
+    <rect width="100%" height="100%" fill="#FDFCFB" mask="url(#hueco)"></rect>
+    <g class="zoom vacio" color="#F7D1B3"></g>
+  </svg>
+  <p>
+    <b id="pct">0%</b>
+    <small>Concepto de rediseño no oficial</small>
+  </p>
+</div>

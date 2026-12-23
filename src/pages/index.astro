@@ -1,0 +1,45 @@
+---
+/**
+ * PICUCO · Concepto de rediseño no oficial
+ * Idea: un día de ruta. Amanece en el hero y la página termina de noche en la misma cima.
+ *
+ * El orden de los imports es el orden de la cascada CSS: primero el layout (tokens y
+ * base), después cada sección en orden de lectura.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Loader from '@/components/layout/Loader.astro';
+import Header from '@/components/layout/Header.astro';
+import Menu from '@/components/layout/Menu.astro';
+import Hero from '@/components/sections/Hero.astro';
+import Pillars from '@/components/sections/Pillars.astro';
+import Destinations from '@/components/sections/Destinations.astro';
+import Experiences from '@/components/sections/Experiences.astro';
+import Families from '@/components/sections/Families.astro';
+import Featured from '@/components/sections/Featured.astro';
+import Moments from '@/components/sections/Moments.astro';
+import Zones from '@/components/sections/Zones.astro';
+import Trips from '@/components/sections/Trips.astro';
+import Guides from '@/components/sections/Guides.astro';
+import GiftCard from '@/components/sections/GiftCard.astro';
+import Night from '@/components/sections/Night.astro';
+---
+
+<BaseLayout>
+  <Loader />
+  <Header />
+  <Menu />
+  <main id="contenido">
+    <Hero />
+    <Pillars />
+    <Destinations />
+    <Experiences />
+    <Families />
+    <Featured />
+    <Moments />
+    <Zones />
+    <Trips />
+    <Guides />
+    <GiftCard />
+    <Night />
+  </main>
+</BaseLayout>

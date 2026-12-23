@@ -1,0 +1,54 @@
+---
+import '@/styles/sections/guides.css';
+import Img from '@/components/ui/Img.astro';
+import SplitTitle from '@/components/ui/SplitTitle.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { GUIDES } from '@/data/guides';
+import { catalog } from '@/lib/links';
+
+/** 8 · Guías y consejos: una destacada y una lista. */
+const [lead, ...rest] = GUIDES;
+---
+
+<section class="guias" id="guias" data-tono="claro">
+  <div class="cabz">
+    <SplitTitle text="Guías y consejos" />
+    <p class="lead" data-r>
+      Rutas, temporadas y cómo llegar, contado sin prisa.
+    </p>
+  </div>
+  <div class="rej" id="rej">
+    {lead && (
+      <a class="gr" data-r {...catalog(`/blog/${lead.slug}`)}>
+        <div class="f">
+          <Img name={lead.image} />
+        </div>
+        <h3>{lead.title}</h3>
+        {lead.excerpt && <p>{lead.excerpt}</p>}
+        <p class="meta">
+          <b>{lead.category}</b>
+          <span>{lead.date}</span>
+        </p>
+      </a>
+    )}
+    <div>
+      {rest.map((g) => (
+        <a class="gl" {...catalog(`/blog/${g.slug}`)}>
+          <div>
+            <h3>{g.title}</h3>
+            <p class="meta">
+              <b>{g.category}</b>
+              <span>{g.date}</span>
+            </p>
+          </div>
+          <div class="f">
+            <Img name={g.image} />
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+  <p class="mas">
+    <TextLink path="/blog/">Todas las guías</TextLink>
+  </p>
+</section>

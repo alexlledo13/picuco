@@ -1,0 +1,33 @@
+---
+import '@/styles/sections/moments.css';
+import Img from '@/components/ui/Img.astro';
+import SplitTitle from '@/components/ui/SplitTitle.astro';
+import TextLink from '@/components/ui/TextLink.astro';
+import { MOMENTS } from '@/data/moments';
+import { catalog } from '@/lib/links';
+
+/** 5 · Para cada momento: abanico de paneles (scripts/features/moments.ts). */
+---
+
+<section class="momentos" id="momentos" data-tono="claro">
+  <div class="cabz">
+    <SplitTitle text="Para cada momento" />
+    <p class="lead" data-r>
+      Con quién vas y qué te apetece cambian el plan más que el destino.
+    </p>
+  </div>
+  <div class="abanico" id="abanico">
+    {MOMENTS.map((m, i) => (
+      <a class:list={['mom', { on: i === 0 }]} {...catalog(`/themes/${m.slug}`)}>
+        <Img name={m.image} sizes="(max-width: 900px) 100vw, 64vw" widths={[640, 900]} />
+        <div>
+          <h3>{m.name}</h3>
+          <p>{m.description}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+  <p class="fin">
+    <TextLink path="/themes/">Todos los planes</TextLink>
+  </p>
+</section>

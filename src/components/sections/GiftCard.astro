@@ -1,0 +1,26 @@
+---
+import '@/styles/sections/gift.css';
+import ArrowButton from '@/components/ui/ArrowButton.astro';
+import Img from '@/components/ui/Img.astro';
+import Logo from '@/components/ui/Logo.astro';
+import SplitTitle from '@/components/ui/SplitTitle.astro';
+
+/** 9 · Tarjeta regalo: la tarjeta se inclina con el puntero (scripts/features/gift-card.ts). */
+---
+
+<section class="regalo" id="regalo" data-tono="claro">
+  <div>
+    <SplitTitle text="Regala un plan y que lo elija quien lo recibe" />
+    <p class="lead" data-r>
+      La tarjeta regalo de Picuco: la recibe por email y le ayudamos a elegir.
+    </p>
+    <ArrowButton path="/tarjeta-regalo/">Ver la tarjeta regalo</ArrowButton>
+  </div>
+  <div class="mesa" id="mesa" aria-hidden="true">
+    <div class="tarjeta" id="tarjeta">
+      <Img name="peak" class="capa" sizes="(max-width: 900px) 100vw, 640px" widths={[960]} />
+      <Logo href={null} />
+      <span class="tr">Tarjeta regalo</span>
+    </div>
+  </div>
+</section>
